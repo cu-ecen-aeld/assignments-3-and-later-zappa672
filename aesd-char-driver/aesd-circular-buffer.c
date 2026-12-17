@@ -38,7 +38,7 @@ struct aesd_buffer_entry *aesd_circular_buffer_find_entry_offset_for_fpos(struct
         count = AESDCHAR_MAX_WRITE_OPERATIONS_SUPPORTED;
     }
 
-    for (size_t i = 0; i < count; i = i + 1) {
+    for (size_t i = 0; i < count; i += 1) {
         index = (buffer->out_offs + i) % AESDCHAR_MAX_WRITE_OPERATIONS_SUPPORTED;
         entryptr = &buffer->entry[index];
         if (char_offset < entryptr->size)
@@ -49,10 +49,6 @@ struct aesd_buffer_entry *aesd_circular_buffer_find_entry_offset_for_fpos(struct
         char_offset -= entryptr->size;
     }
 
-    AESD_CIRCULAR_BUFFER_FOREACH(entryptr,buffer,index)
-    {
-        
-    }
     return NULL;
 }
 

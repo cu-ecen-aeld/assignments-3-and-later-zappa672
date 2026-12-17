@@ -3,11 +3,11 @@
 case "$1" in
   start)
     echo "Starting simpleserver"
-    start-stop-daemon -S aesdsocket -- -d
+    start-stop-daemon -S /usr/bin/aesdsocket -- -d
     ;;
   stop)
     echo "Stopping simpleserver"
-    start-stop-daemon -K -n aesdsocket
+    start-stop-daemon -K -n /usr/bin/aesdsocket
     ;;
   *)
     echo "Usage: $0 {start|stop}"

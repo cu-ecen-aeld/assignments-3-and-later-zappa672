@@ -16,8 +16,15 @@
 #include <unistd.h>
 
 #define BUF_SIZE 1024
-#define STORE_PATH "/var/tmp/aesdsocketdata"
 #define SOCKET_PORT "9000"
+#define USE_AESD_CHAR_DEVICE 1
+
+#ifdef USE_AESD_CHAR_DEVICE
+#define STORE_PATH "/dev/aesd_char"
+#else
+#define STORE_PATH "/var/tmp/aesdsocketdata"
+#endif
+
 
 #define TIMER_PERIOD_SEC 10
 
@@ -119,8 +126,11 @@ static void on_signal(int sig_num) {
     close(ctx.sock_fd);
     pthread_mutex_destroy(&ctx.mtx_store);
     close(ctx.store_fd);
+
+#ifndef USE_AESD_CHAR_DEVICE
     remove(STORE_PATH);
-    
+#endif
+   
     exit(0);
 }
 
@@ -418,12 +428,14 @@ int main(int argc, char** argv) {
         exit(EXIT_FAILURE);
     }
 
+#ifndef USE_AESD_CHAR_DEVICE
     r = init_timer();
     if (r) {
         syslog(LOG_ERR, "Failed to initialize timer: %s(%d)", strerror(r), r);
         exit(EXIT_FAILURE);
     }
-    
+#endif
+
     r = init_socket();
     if (r) {
         syslog(LOG_ERR, "Failed to initialize socket: %s(%d)", strerror(r), r);
